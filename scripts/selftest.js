@@ -12,7 +12,7 @@ const { monthEvents } = require('../lib/events');
 
 const ok = m => console.log('  ✓ ' + m);
 (async () => {
-  console.log('FRIDAY self-test');
+  console.log('IVAAN self-test');
 
   assert.deepStrictEqual(parseEnv('A=1\n# c\nB="two"\n\nC = x'), { A: '1', B: 'two', C: 'x' }); ok('.env parsing');
 
@@ -26,7 +26,7 @@ const ok = m => console.log('  ✓ ' + m);
   assert.strictEqual(v.approved, false); ok('Sentinel blocks when there is no live price');
 
   assert.strictEqual(parse('blah {"agent":"chartist","say":"Chartist here.","trade":null}').agent, 'CHARTIST');
-  assert.strictEqual(parse('{"agent":"NOBODY","say":"x"}').agent, 'FRIDAY'); ok('Brain reply parsing');
+  assert.strictEqual(parse('{"agent":"NOBODY","say":"x"}').agent, 'IVAAN'); ok('Brain reply parsing');
 
   const fakeClaude = async () => ({ ok: true, json: async () => ({ content: [{ type: 'text', text: '{"agent":"PILOT","say":"Pilot here.","trade":{"side":"BUY","symbol":"TCS","qty":5,"stop":3900}}' }] }) });
   const b = new Brain({ anthropicKey: 'test', model: 'm' }, fakeClaude);
@@ -40,7 +40,7 @@ const ok = m => console.log('  ✓ ' + m);
   p = await market.pulse({}, 'US'); assert.strictEqual(p.ok, false); assert.strictEqual(p.items[0].price, null); ok('No key: feed shows "—", no invented numbers');
   assert.strictEqual(market.kiteKey('reliance'), 'NSE:RELIANCE'); assert.strictEqual(market.kiteKey('banknifty'), 'NSE:NIFTY BANK'); ok('Indian symbol names');
 
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'friday-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ivaan-'));
   const L = new Ledger(dir, { IN: 1000000, US: 100000 });
   L.add({ market: 'IN', sym: 'NSE:TCS', side: 'BUY', qty: 10, entry: 4000, stop: 3900 });
   assert.strictEqual(L.equity('IN', { 'NSE:TCS': 4100 }), 1001000); assert.strictEqual(new Ledger(dir, { IN: 1e6, US: 1e5 }).open('IN').length, 1); ok('Paper book equity and saving');

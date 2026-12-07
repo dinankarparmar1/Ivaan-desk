@@ -1,4 +1,4 @@
-// FRIDAY Trading Desk: Electron main process. Holds the keys, talks to the APIs, keeps the paper book.
+// IVAAN Trading Desk: Electron main process. Holds the keys, talks to the APIs, keeps the paper book.
 const { app, BrowserWindow, ipcMain, session } = require('electron');
 const path = require('path');
 const config = require('./lib/config');
@@ -14,7 +14,7 @@ let brain, ledger;
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1600, height: 950, backgroundColor: '#06061a', autoHideMenuBar: true, title: 'FRIDAY',
+    width: 1600, height: 950, backgroundColor: '#06061a', autoHideMenuBar: true, title: 'IVAAN',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
@@ -34,7 +34,7 @@ app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(
 const mkt = m => (m === 'US' ? 'US' : 'IN');
 const capital = m => (m === 'US' ? cfg.capitalUS : cfg.capitalIN);
 
-ipcMain.handle('friday:init', () => ({
+ipcMain.handle('ivaan:init', () => ({
   market: cfg.market,
   hands: cfg.hands,
   brain: !!cfg.anthropicKey,
@@ -49,7 +49,7 @@ async function bookPrices(m) {
   return prices;
 }
 
-ipcMain.handle('friday:pulse', async (e, m) => {
+ipcMain.handle('ivaan:pulse', async (e, m) => {
   m = mkt(m);
   const [p, prices] = await Promise.all([market.pulse(cfg, m), bookPrices(m)]);
   const open = ledger.open(m);
@@ -57,11 +57,11 @@ ipcMain.handle('friday:pulse', async (e, m) => {
   return { ...p, equity: priced ? ledger.equity(m, prices) : null, capital: capital(m), positions: open.length };
 });
 
-ipcMain.handle('friday:news', () => market.news(cfg));
-ipcMain.handle('friday:events', (e, m, y, mo) => monthEvents(mkt(m), +y, +mo));
-ipcMain.handle('friday:transcribe', (e, buf) => transcribe(cfg, buf));
+ipcMain.handle('ivaan:news', () => market.news(cfg));
+ipcMain.handle('ivaan:events', (e, m, y, mo) => monthEvents(mkt(m), +y, +mo));
+ipcMain.handle('ivaan:transcribe', (e, buf) => transcribe(cfg, buf));
 
-ipcMain.handle('friday:ask', async (e, question, m, clientCtx) => {
+ipcMain.handle('ivaan:ask', async (e, question, m, clientCtx) => {
   m = mkt(m);
   const [p, headlines] = await Promise.all([market.pulse(cfg, m), market.news(cfg)]);
   const ctx = {

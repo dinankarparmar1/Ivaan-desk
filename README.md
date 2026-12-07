@@ -1,6 +1,6 @@
-# FRIDAY Trading Desk
+# IVAAN Trading Desk
 
-A voice-driven AI trading desk with one master AI (FRIDAY) and nine specialist agents on a cinematic HUD. It works with **Indian markets** (Zerodha Kite Connect) and **US markets** (Finnhub), and you can switch between them on screen.
+A voice-driven AI trading desk with one master AI (IVAAN) and nine specialist agents on a cinematic HUD. It works with **Indian markets** (Zerodha Kite Connect) and **US markets** (Finnhub), and you can switch between them on screen.
 
 By **Dropout Trader** · Instagram [@dropout.trader__](https://instagram.com/dropout.trader__)
 
@@ -12,13 +12,13 @@ By **Dropout Trader** · Instagram [@dropout.trader__](https://instagram.com/dro
 
 | Part | What it does |
 |---|---|
-| **The screen** | FRIDAY orb, 9 agents, market pulse, desk queue, signal log, clock, session, calendar, agent load |
+| **The screen** | IVAAN orb, 9 agents, market pulse, desk queue, signal log, clock, session, calendar, agent load |
 | **The brain** | Claude routes each question to the right agent and writes a short spoken reply |
 | **Live data** | India: NIFTY, BANK NIFTY, SENSEX, INDIA VIX (Kite). US: SPY, QQQ, NVDA, BTC (Finnhub). If a feed is down you'll see “—”, never a made-up number |
 | **News** | Finnhub headlines stream into the signal log as SCOUT |
 | **Voice out** | Your computer's built-in voices, with a different voice for each agent |
 | **Voice in** | Hold **MIC** or **Space**, talk, let go. Transcribed locally with whisper.cpp |
-| **Hand control** | Open both hands in front of the webcam to wake FRIDAY |
+| **Hand control** | Open both hands in front of the webcam to wake IVAAN |
 | **Risk gate** | SENTINEL blocks any trade with no stop-loss, no live price, or more than 1% of capital at risk |
 
 ### The agents
@@ -35,7 +35,7 @@ Download Node.js 18 or newer from https://nodejs.org.
 
 ### 2. Install the desk
 ```bash
-cd friday-desk
+cd ivaan-desk
 npm install
 npm test          # offline self-test, should say "All checks passed"
 ```

@@ -1,7 +1,7 @@
 {
-  "name": "friday-trading-desk",
+  "name": "ivaan-trading-desk",
   "version": "1.0.0",
-  "description": "FRIDAY AI trading desk by Dropout Trader: voice-driven HUD with nine AI agents for Indian (Zerodha Kite) and US (Finnhub) markets. Paper trading only.",
+  "description": "IVAAN AI trading desk by Dropout Trader: voice-driven HUD with nine AI agents for Indian (Zerodha Kite) and US (Finnhub) markets. Paper trading only.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

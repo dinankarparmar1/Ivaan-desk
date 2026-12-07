@@ -1,8 +1,8 @@
-// FRIDAY HUD: draws the screen, talks to the main process through window.friday, handles voice and hands.
+// IVAAN HUD: draws the screen, talks to the main process through window.ivaan, handles voice and hands.
 (() => {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const F = window.friday;
+const F = window.ivaan;
 
 // name, role, colour, x, y (fraction of the stage)
 const AG = [['CAPITOL','SMART MONEY','#ffcf5a',.5,.12],['ATLAS','MACRO','#a678ff',.24,.2],['SCOUT','RECON','#ffa94d',.76,.2],['ATHENA','ANALYST','#4fe3c1',.13,.46],['SENTINEL','RISK OFFICER','#ff5f7e',.87,.46],['CHARTIST','TECHNICIAN','#5fe3ff',.2,.8],['ORACLE','QUANT','#c792ff',.36,.93],['LEDGER','JOURNAL','#9aa4d6',.64,.93],['PILOT','EXECUTION','#ff6fd8',.8,.8]];
@@ -129,7 +129,7 @@ function speak(text, agent, done) {
   try {
     const u = new SpeechSynthesisUtterance(text), i = Math.max(0, AG.findIndex(a => a[0] === agent));
     if (voices.length) u.voice = voices[(i + 1) % voices.length]; // each agent gets its own voice
-    u.pitch = agent === 'FRIDAY' ? 1 : 0.85 + (i % 4) * 0.1; u.rate = 1.03; u.onend = end; u.onerror = end;
+    u.pitch = agent === 'IVAAN' ? 1 : 0.85 + (i % 4) * 0.1; u.rate = 1.03; u.onend = end; u.onerror = end;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (e) {}
   setTimeout(end, Math.max(3500, text.length * 85));
@@ -141,7 +141,7 @@ async function ask(question) {
   $('ob').classList.add('think'); $('mode').textContent = 'THINKING'; $('rep').textContent = '“' + question + '”';
   const s = sessionInfo();
   let out; try { out = await F.ask(question, S.market, { time: new Date().toString(), session: `${S.market === 'IN' ? 'NSE' : 'NYSE'} ${s.status} (${s.why})` }); }
-  catch (e) { out = { agent: 'FRIDAY', say: 'Something went wrong talking to the desk.' }; }
+  catch (e) { out = { agent: 'IVAAN', say: 'Something went wrong talking to the desk.' }; }
   S.busy = false;
   activate(out.agent); log(out.agent, out.say);
   let line = out.say;
@@ -195,7 +195,7 @@ $('mic').addEventListener('pointerdown', startRec); $('mic').addEventListener('p
 addEventListener('keydown', e => { if (e.code === 'Space' && document.activeElement !== $('q') && !e.repeat) { e.preventDefault(); startRec(); } });
 addEventListener('keyup', e => { if (e.code === 'Space' && document.activeElement !== $('q')) { e.preventDefault(); stopRec(); } });
 
-/* ---------- hand control: open both hands to wake FRIDAY (MediaPipe) ---------- */
+/* ---------- hand control: open both hands to wake IVAAN (MediaPipe) ---------- */
 async function startHands() {
   try {
     const V = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
@@ -203,7 +203,7 @@ async function startHands() {
     const files = await FilesetResolver.forVisionTasks(V + '/wasm');
     const lm = await HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 2 });
     const cam = $('cam'); cam.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } }); await cam.play(); cam.classList.add('show');
-    S.handsReady = true; queue(); log('SYSTEM', 'Hand tracking armed. Open both hands to wake FRIDAY.');
+    S.handsReady = true; queue(); log('SYSTEM', 'Hand tracking armed. Open both hands to wake IVAAN.');
     const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
     const openHand = p => [[8, 6], [12, 10], [16, 14], [20, 18]].filter(([tip, pip]) => dist(p[tip], p[0]) > dist(p[pip], p[0]) * 1.15).length >= 4;
     let streak = 0, cool = 0, last = -1;
