@@ -1,0 +1,16 @@
+{
+  "name": "friday-trading-desk",
+  "version": "1.0.0",
+  "description": "FRIDAY AI trading desk by Dropout Trader: voice-driven HUD with nine AI agents for Indian (Zerodha Kite) and US (Finnhub) markets. Paper trading only.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "kite-login": "node scripts/kite-login.js",
+    "test": "node scripts/selftest.js"
+  },
+  "author": "Dropout Trader (@dropout.trader__)",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:">
+<title>FRIDAY</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+<aside class="rail">
+  <div><div class="logo">FRIDAY</div><div class="tagl">THE TRADING DESK</div><div class="stat"><i id="dot"></i>DESK ACTIVE · <span id="mode">LISTENING</span></div></div>
+  <div class="p"><h3><span>MARKET PULSE</span><small id="live">LIVE</small></h3><div class="rings" id="rings"></div></div>
+  <div class="p"><h3><span>DESK QUEUE</span><small id="qn"></small></h3><div class="q" id="queue"></div></div>
+  <div class="p grow"><h3><span>SIGNAL LOG</span><small>● STREAMING</small></h3><div class="log" id="log"></div></div>
+</aside>
+
+<main class="stage">
+  <div class="topstat"><b>9</b> AGENTS // <b id="feeds">0</b> FEEDS // <b id="scans">0</b> SCANS // <b id="sigs">0</b> SIGNALS // <span class="c" id="up">00:00</span> UPTIME</div>
+  <svg id="net" aria-hidden="true"></svg>
+  <div class="orbbox" id="ob">
+    <div class="orbw" id="orbw" title="Tap to wake FRIDAY"><div class="glare"></div>
+      <svg viewBox="0 0 252 252"><circle cx="126" cy="126" r="110" fill="none" stroke="#3a4bb0" stroke-opacity=".35"/><path d="M126 16 A110 110 0 0 1 236 126" fill="none" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"/><path d="M60 214 A110 110 0 0 1 22 150" fill="none" stroke="#b07bff" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="orb"></div></div>
+    <div class="nm">FRIDAY</div><div class="role">MASTER · STRATEGY SYNTHESIS / RISK ROUTER</div>
+    <div class="eq">DESK EQUITY · PAPER</div><div class="eqv num" id="eq">—</div>
+    <div class="mini"><span>RISK / TRADE <b class="num" id="ork">1%</b></span><span>POSITIONS <b id="npos">0</b></span><span id="mkts" class="seg"><button data-m="IN">IND</button><button data-m="US">US</button></span></div>
+    <form class="ask" id="f"><button type="button" id="mic" title="Hold to talk (or hold Space)">MIC</button><input id="q" placeholder="Ask FRIDAY…" autocomplete="off" aria-label="Ask FRIDAY"><button>SEND</button></form>
+    <div class="reply" id="rep" aria-live="polite"></div>
+  </div>
+  <video id="cam" playsinline muted></video>
+</main>
+
+<aside class="rail">
+  <div class="clock"><div class="t num" id="clk">00:00:00</div><div class="d" id="date"></div><div class="s" id="svc">● DESK SERVICES · CONNECTING</div></div>
+  <div class="p"><h3><span>SESSION</span><small id="exch">NSE</small></h3><div class="big" id="ses">—</div><div class="why" id="why"></div><div class="chips" id="chips"></div></div>
+  <div class="p"><h3><span id="calT">CALENDAR</span><small id="calS">EVENTS</small></h3><div class="cal" id="cal"></div><div class="leg" id="leg"></div></div>
+  <div class="p"><h3><span>AGENT LOAD</span><small>MESH</small></h3><div id="load"></div></div>
+</aside>
+</div>
+<script src="app.js"></script>
+</body></html>

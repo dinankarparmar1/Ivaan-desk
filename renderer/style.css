@@ -1,0 +1,60 @@
+/* FRIDAY HUD: same look as the reel. Indigo starfield, cyan orb, neon agents, Orbitron + Share Tech Mono. */
+:root{color-scheme:dark;--bg:#06061a;--ink:#e6ecff;--dim:#6f78a8;--line:#1d2350;--cy:#5fe3ff;--yl:#ffd166;--up:#53f2b0;--dn:#ff5f7e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(900px 700px at 50% 55%,#1a1a5a 0%,#0b0b2e 45%,var(--bg) 80%);color:var(--ink);font:13px/1.45 "Share Tech Mono",ui-monospace,monospace;overflow:hidden;user-select:none}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.up{color:var(--up)}.dn{color:var(--dn)}
+.p{border:1px solid var(--line);background:#0a0c2a99;border-radius:4px;padding:10px 12px}
+.p h3{margin:0 0 8px;display:flex;justify-content:space-between;font:700 11px Orbitron,sans-serif;letter-spacing:.18em;color:#b9c3ff}
+.p h3 span::before{content:"";width:7px;height:7px;background:var(--cy);display:inline-block;margin-right:7px;vertical-align:1px}
+.p h3 small{font:11px "Share Tech Mono";color:var(--dim);letter-spacing:.1em}
+.wrap{position:relative;display:grid;grid-template-columns:290px minmax(0,1fr) 300px;gap:18px;padding:16px 20px;height:100vh}
+.rail{display:flex;flex-direction:column;gap:12px;min-height:0}.grow{flex:1;min-height:0;display:flex;flex-direction:column}
+.logo{font:900 34px Orbitron,sans-serif;letter-spacing:.28em;line-height:1;border-left:2px solid var(--cy);border-top:2px solid var(--cy);padding:6px 0 0 8px}
+.tagl{color:var(--dim);letter-spacing:.3em;font-size:10px;margin:4px 0 4px 10px}
+.stat{font-size:11px;letter-spacing:.18em;color:#b9c3ff;margin-left:10px}.stat i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 8px var(--up);margin-right:6px}
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:4px}.rings svg{width:100%;max-width:58px}.rings div{font-size:10px;color:var(--dim);letter-spacing:.1em}
+.q div{padding:2px 0;font-size:12px;letter-spacing:.06em}.q .d{text-decoration:line-through;color:#454c7a}.q .y{color:var(--yl)}
+.log{font-size:11px;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:1px;mask-image:linear-gradient(#000 80%,transparent)}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.log time{color:var(--dim);margin-right:6px}
+.stage{position:relative;min-height:0}
+.topstat{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--dim);padding-top:24px}.topstat b{color:var(--ink);font-weight:400}.topstat .c{color:var(--cy)}
+#net{position:absolute;inset:40px 0 0 0;width:100%;height:calc(100% - 40px)}
+.orbbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);text-align:center;width:min(460px,92%)}
+.orbw{position:relative;width:200px;height:200px;margin:0 auto;cursor:pointer}
+.orbw svg{position:absolute;inset:-26px;width:252px;height:252px;animation:spin 14s linear infinite}
+.orb{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#e8fbff 0%,#7aeaff 22%,#18b6ff 50%,#0a4fb0 78%,#0a1f6a 100%);box-shadow:0 0 40px #39c8ff99,0 0 110px #2a8cff55;animation:breathe 4s ease-in-out infinite}
+.glare{position:absolute;left:50%;top:50%;width:1000px;height:1000px;margin:-500px;border-radius:50%;background:radial-gradient(circle,#fff8e6 0%,#ffe2a8cc 12%,#ff9f4a55 30%,transparent 60%);opacity:0;pointer-events:none;transition:opacity .5s}
+.talk .glare{opacity:.95;animation:flick .18s infinite alternate}
+.talk .orb{background:radial-gradient(circle,#fff 0%,#fff4d6 40%,#ffc070 75%,#ff8a3a 100%)}
+.think .orb{animation:breathe .8s ease-in-out infinite}
+.rec .orb{box-shadow:0 0 60px #ff5f7e,0 0 140px #ff5f7e66}
+@keyframes breathe{50%{transform:scale(1.05)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flick{to{opacity:.75;transform:scale(1.04)}}
+.nm{font:900 34px Orbitron,sans-serif;letter-spacing:.32em;margin:18px 0 2px;padding-left:.32em;text-shadow:0 0 18px #9fd8ff66}
+.role{font-size:10px;letter-spacing:.28em;color:var(--dim)}
+.eq{font-size:10px;letter-spacing:.3em;color:var(--dim);margin-top:16px}
+.eqv{font:900 48px Orbitron,sans-serif;letter-spacing:.04em;text-shadow:0 0 24px #9fd8ff55}
+.mini{display:flex;justify-content:center;align-items:center;gap:16px;font-size:11px;color:var(--dim);margin-top:4px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--dim);font:700 10px Orbitron;letter-spacing:.12em;padding:6px 10px;cursor:pointer}.seg button.on{background:var(--cy);color:#04121f}
+.ask{display:flex;gap:6px;margin:16px auto 0;max-width:440px}
+.ask input{flex:1;background:#070926cc;border:1px solid var(--line);color:var(--ink);font:15px "Share Tech Mono";padding:9px 12px;border-radius:4px;min-height:42px;user-select:text}
+.ask button{background:transparent;border:1px solid var(--cy);color:var(--cy);font:700 11px Orbitron;letter-spacing:.15em;padding:0 12px;border-radius:4px;cursor:pointer;min-height:42px}
+.ask #mic.on{background:var(--dn);border-color:var(--dn);color:#fff}
+.reply{min-height:38px;margin-top:8px;font-size:12px;color:#c6cff7}
+#cam{position:absolute;right:8px;bottom:8px;width:120px;opacity:.0;border-radius:6px;transform:scaleX(-1);pointer-events:none}
+#cam.show{opacity:.35}
+.clock{text-align:right}.clock .t{font:900 46px Orbitron,sans-serif;letter-spacing:.06em;text-shadow:0 0 20px #9fd8ff55;line-height:1}
+.clock .d{font-size:11px;letter-spacing:.2em;color:#b9c3ff;margin-top:6px}.clock .s{font-size:11px;letter-spacing:.18em;color:var(--up)}
+.big{font:900 24px Orbitron,sans-serif;letter-spacing:.1em}.why{color:var(--yl);font-size:11px;letter-spacing:.2em}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.chips div{border:1px solid #2a6a7a;text-align:center;padding:5px 2px;font-size:11px;letter-spacing:.06em;color:var(--cy);box-shadow:inset 0 0 12px #2ad4ff22}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:11px;gap:4px 0}
+.cal span{padding:3px 0;color:#b9c3ff}.cal .h{color:var(--dim)}.cal .e{color:var(--yl)}.cal .t{outline:1px solid var(--cy);color:#fff}
+.leg{font-size:10px;color:var(--dim);letter-spacing:.12em;margin-top:6px}
+.ld{display:grid;grid-template-columns:72px minmax(0,1fr) 36px;align-items:center;gap:8px;font-size:11px;padding:2px 0}
+.ld .b{height:4px;background:#161a44;border-radius:3px;overflow:hidden}.ld .b div{height:100%;border-radius:3px;transition:width 1s}
+.ld span:last-child{text-align:right;color:var(--dim)}
+@media (max-width:1100px){body{overflow:auto}.wrap{grid-template-columns:1fr;height:auto}.stage{order:-1;min-height:640px}.clock{text-align:left}.grow{min-height:240px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
